@@ -9,7 +9,9 @@ Repeat this section once per environment (staging, production...)
 ## S3 Bucket
 
 * Create an S3 Bucket in any region
-* Leave all of the default parameters as they are
+* Uncheck "Block all public access" and we recommend that the two "Block public access granted through `ACL`" options are kept on. The access through access point policies need to be allowed 
+
+
 
 ## Cloudfront Distribution
 
@@ -98,7 +100,7 @@ Variables :
 ```shell
 yarn build 
 
-aws s3 --region $AWS_REGION sync --delete build s3://$BUCKET_NAME --acl public-read
+aws s3 --region $AWS_REGION sync --delete build s3://$BUCKET_NAME
 aws s3 website s3://$BUCKET_NAME --index-document index.html --error-document index.html
 aws s3 cp build/index.html s3://$BUCKET_NAME/index.html --metadata '{"Cache-Control":"max-age=0, must-revalidate"}' --acl public-read
 aws cloudfront create-invalidation --distribution-id $CF_DISTRIBUTION --paths "/*"
