@@ -102,6 +102,6 @@ yarn build
 
 aws s3 --region $AWS_REGION sync --delete build s3://$BUCKET_NAME
 aws s3 website s3://$BUCKET_NAME --index-document index.html --error-document index.html
-aws s3 cp build/index.html s3://$BUCKET_NAME/index.html --metadata '{"Cache-Control":"max-age=0, must-revalidate"}' --acl public-read
+aws s3 cp build/index.html s3://$BUCKET_NAME/index.html --metadata '{"Cache-Control":"max-age=0, must-revalidate"}'
 aws cloudfront create-invalidation --distribution-id $CF_DISTRIBUTION --paths "/*"
 ```
