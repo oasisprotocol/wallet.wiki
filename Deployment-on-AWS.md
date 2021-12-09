@@ -34,6 +34,38 @@ Other options are situational (Edge locations, etc.). Write down the distributio
 Go to the distribution you just created, and go to `Error pages`, then click `Create custom error response`
 Redirect all `404` responses to `./index.html` with an HTTP 200 status code, and save.
 
+### Add security headers to responses
+
+First [create a CloudFront Function](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/functions-tutorial.html) by opening the CloudFront console, choosing **Functions** in the navigation side-bar and clicking **Create function** button.
+
+Set **Name** to `add-security-headers` and **Description** to `Add security headers to the response` and click **Create function** button.
+
+Under **Function code** section, remove example code and paste in the following code which sets HTTP security headers according to the [Amazon CloudFront's Developer Guide example](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/example-function-add-security-headers.html):
+
+```javascript
+function handler(event) {
+    var response = event.response;
+    var headers = response.headers;
+
+    // Set HTTP security headers
+    // Since JavaScript doesn't allow for hyphens in variable names, we use the dict["key"] notation 
+    headers['strict-transport-security'] = { value: 'max-age=63072000; includeSubdomains; preload'}; 
+    headers['content-security-policy'] = { value: "default-src 'none'; script-src 'report-sample' 'self'; style-src 'report-sample' 'self' fonts.googleapis.com 'unsafe-inline'; font-src 'self' fonts.gstatic.com; connect-src 'self' grpc.oasis.dev testnet.grpc.oasis.dev monitor.oasis.dev; img-src 'self'; base-uri 'self'; manifest-src 'self';"};
+    headers['x-content-type-options'] = { value: 'nosniff'}; 
+    headers['x-frame-options'] = {value: 'DENY'}; 
+    headers['x-xss-protection'] = {value: '1; mode=block'}; 
+
+    // Return the response to viewers 
+    return response;
+}
+```
+
+Next, still in the CloudFront console, open the distribution you just created again, go to **Behaviors**, select the behavior with the **Path pattern** column equal to `Default (*)` and click the **Edit** button.
+
+Under **Function associations - optional** section, edit the **Viewer reponse** row and set the **Function type** to `CloudFront functions` and the **Function ARN / Name** to `add-security-headers`.
+
+
+
 ## IAM User
 
 For automated deployment through CI, an AWS user must be created.
