@@ -1,4 +1,4 @@
-gen account
+## gen account
 ```js
 javascript:/* use on https://wallet.oasis.io/ */;
 reactContainerField = Object.keys(document.querySelector('#root')).find(field=>field.startsWith('__reactContainer'));
@@ -20,7 +20,7 @@ store.dispatch({
 });
 ```
 
-test account
+## test account
 ```js
 javascript:/* use on https://wallet.oasis.io/ */;
 reactContainerField = Object.keys(document.querySelector('#root')).find(field=>field.startsWith('__reactContainer'));
@@ -45,7 +45,7 @@ store.dispatch({
 });
 ```
 
-mainnet account
+## mainnet account
 ```js
 store.dispatch({
   type: 'wallet/openWalletFromPrivateKey',
@@ -56,14 +56,14 @@ store.dispatch({
 });
 ```
 
-fake ledger acc
+## fake ledger acc
 ```js
 store.dispatch({ type: 'network/selectNetwork', payload: 'testnet'});
 store.dispatch({type: 'wallet/walletOpened', payload: { type: 'ledger', address: 'oasis1qr022vvn4txuugt4cm9fxc59claplp07xgxnynxs', publicKey: '14cdafbd7818c7427d9908a6762b87bf0bdbf737418625ebc831f8f92392b7c8', path: [44, 474, 0, 0, 0], pathDisplay: "m/44'/474'/0'/0'/0'", balance: {available:'100000000'}}});
 store.dispatch({type: 'wallet/selectWallet', payload: 'oasis1qr022vvn4txuugt4cm9fxc59claplp07xgxnynxs'});
 ```
 
-gen profile
+## gen profile
 ```js
 store.dispatch({ type: 'network/selectNetwork', payload: 'testnet' });
 store.dispatch({ type: 'wallet/openWalletFromPrivateKey', payload: {
@@ -72,7 +72,7 @@ store.dispatch({ type: 'wallet/openWalletFromPrivateKey', payload: {
 }});
 ```
 
-spam contacts
+## spam contacts
 ```js
 store.dispatch({ type: 'contacts/add', payload: { address: 'oasis1qzhtdc2pvcqag4zuse3uk7yx8te9ladgas5p2u9n', name: 'tmp1' }});
 store.dispatch({ type: 'contacts/add', payload: { address: 'oasis1qzkf2jvc4myhvskep770k8l9u0rd7n3cduu29tjl', name: 'tmp2' }});
@@ -96,7 +96,7 @@ store.dispatch({ type: 'contacts/add', payload: { address: 'oasis1qzt66rxhj5r5yx
 store.dispatch({ type: 'contacts/add', payload: { address: 'oasis1qqqnwv89dvr24zulrgq40cqza4ja4mqmxysxem33', name: 'tmp20' }});
 ```
 
-convert to import usb ledger accs
+## convert to import usb ledger accs
 ```js
 modified = store.getState().importAccounts.accounts.map(a => ({
   ...a,
@@ -108,7 +108,7 @@ modified = store.getState().importAccounts.accounts.map(a => ({
 store.dispatch({ type: 'importAccounts/accountsListed', payload: modified });
 ```
 
-migrate v0 profile (emulate ext)
+## migrate v0 profile (emulate ext)
 ```js
 javascript:
 if (!(['http://localhost:3000', 'https://wallet.oasis.io', 'https://wallet.stg.oasis.io', 'https://wallet.dev.oasis.io'].includes(location.origin) || location.origin.endsWith('.oasis-wallet.pages.dev'))) throw 'must click while on e.g. https://wallet.dev.oasis.io';
