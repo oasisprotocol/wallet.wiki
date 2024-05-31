@@ -151,7 +151,7 @@ setTimeout(setPassword, 3000);
 
 ---
 
-# Explorer bookmarklets because that repo doesn't have wiki
+# Explorer bookmarklets
 
 ## switch to nexus.prd API
 
