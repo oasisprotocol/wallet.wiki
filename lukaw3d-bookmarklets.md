@@ -149,6 +149,24 @@ setTimeout(setPassword, 2000);
 setTimeout(setPassword, 3000);
 ```
 
+## simulate large numbers
+```js
+javascript:/* use on https://wallet.oasis.io/account/oasis1qz78ap0456g2rk7j6rmtvasc9v2kjhz2s58qgj90 */;
+const origFetch = window.fetch;
+window.fetch = async (...args) => {
+  if (!args[0].startsWith('https://api.oasisscan.com/')) return origFetch(...args);
+  console.log('intercepted fetch', args);
+  const response = await origFetch(...args);
+  const origJsonStr = await response.text();
+  const json = JSON.parse(origJsonStr, (key, value, context) => {
+    if (['amount','available','debonding','escrow'].includes(key) && typeof value === 'string' && /\d+(\.\d+)?/.test(value) && Math.random()>0.5) return '300000';
+    return value;
+  });
+  console.log('responded fetch', json);
+  return new Response(JSON.stringify(json), response);
+};
+```
+
 ---
 
 # Explorer bookmarklets
