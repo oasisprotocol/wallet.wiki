@@ -35,5 +35,5 @@ javascript:/*%20use%20on%20https://explorer.dev.oasis.io/mainnet/sapphire/tx/0x7
 
 try to verify contract with contained metadata (bytecode sometimes links to ipfs with everything needed to submit to sourcify)
 ```js
-javascript:open('https://lukaw3d.github.io/[sourcify-submit](javascript:open('https://lukaw3d.github.io/sourcify-submit-ipfs/?address=%27+location.href.match(/0x[a-zA-Z0-9]{40}/)[0],%20%27_blank%27))-ipfs/?address=%27+location.href.match(/0x[a-zA-Z0-9]{40}/)[0],%20%27_blank%27)
+javascript:open('https://lukaw3d.github.io/sourcify-submit-ipfs/?address=%27+location.href.match(/0x[a-zA-Z0-9]{40}/)[0],%20%27_blank%27)
 ```
